@@ -1,0 +1,511 @@
+/* =====================================================
+   Mathematical DSL Compiler - Styling
+   Clean, modern design with good visual hierarchy
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    --secondary-color: #ec4899;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-color: #475569;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================================================
+   Container & Layout
+   ===================================================== */
+
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    width: 100%;
+}
+
+/* =====================================================
+   Header Styling
+   ===================================================== */
+
+.header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* =====================================================
+   Main Content Area
+   ===================================================== */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* =====================================================
+   Section Styling
+   ===================================================== */
+
+.section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: var(--spacing-xl);
+    transition: all var(--transition-normal);
+}
+
+.section:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
+
+.section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.section-info {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+}
+
+/* =====================================================
+   Input Section
+   ===================================================== */
+
+.input-section {
+    flex: 0 0 auto;
+}
+
+#inputEditor {
+    width: 100%;
+    min-height: 200px;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all var(--transition-normal);
+}
+
+#inputEditor:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    background-color: var(--bg-secondary);
+}
+
+#inputEditor::placeholder {
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   Button Section
+   ===================================================== */
+
+.button-section {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.run-button {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.run-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+.run-button:active {
+    transform: translateY(0);
+}
+
+.clear-button {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    flex: 0 0 auto;
+    min-width: 150px;
+}
+
+.clear-button:hover {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* =====================================================
+   Tokens Section
+   ===================================================== */
+
+.tokens-section {
+    flex: 0 0 auto;
+}
+
+.tokens-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.token {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+}
+
+.token:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+}
+
+.token-type {
+    color: var(--primary-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.token-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.empty-message {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+/* =====================================================
+   Output Section
+   ===================================================== */
+
+.output-section {
+    flex: 1;
+    min-height: 200px;
+}
+
+.output-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.output-line {
+    background-color: var(--bg-tertiary);
+    border-left: 3px solid var(--success-color);
+    padding: var(--spacing-md);
+    border-radius: 4px;
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.output-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.output-value {
+    color: var(--success-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: var(--spacing-xs);
+}
+
+.variable-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.variable-item {
+    background-color: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: var(--spacing-md);
+    transition: all var(--transition-normal);
+}
+
+.variable-item:hover {
+    border-color: var(--primary-color);
+    background-color: var(--bg-secondary);
+}
+
+.variable-name {
+    color: var(--primary-light);
+    font-weight: 600;
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+.variable-value {
+    color: var(--text-secondary);
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    margin-top: var(--spacing-xs);
+    font-size: 0.95rem;
+}
+
+/* =====================================================
+   Error Section
+   ===================================================== */
+
+.error-section {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: var(--error-color);
+}
+
+.error-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.error-message {
+    background-color: var(--bg-tertiary);
+    border-left: 3px solid var(--error-color);
+    padding: var(--spacing-md);
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+.error-type {
+    color: var(--error-color);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.error-details {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+/* =====================================================
+   Footer Styling
+   ===================================================== */
+
+.footer {
+    text-align: center;
+    padding-top: var(--spacing-xl);
+    margin-top: var(--spacing-xl);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* =====================================================
+   Special Output Sections (Differentiation, Integration)
+   ===================================================== */
+
+.output-section-special {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.special-label {
+    color: var(--primary-light);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-align: center;
+    padding: var(--spacing-md);
+    background-color: rgba(129, 140, 248, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.output-note {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+    padding: var(--spacing-md);
+    background-color: var(--bg-tertiary);
+    border-radius: 6px;
+}
+
+/* =====================================================
+   Responsive Design
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.75rem;
+    }
+
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    .section {
+        padding: var(--spacing-lg);
+    }
+
+    #inputEditor {
+        min-height: 150px;
+    }
+
+    .button-section {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .variable-display {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .header {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .section {
+        padding: var(--spacing-md);
+    }
+
+    #inputEditor {
+        min-height: 120px;
+        font-size: 0.9rem;
+    }
+
+    .tokens-list {
+        gap: var(--spacing-xs);
+    }
+
+    .token {
+        font-size: 0.75rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+}
+
+/* =====================================================
+   Scrollbar Styling (for webkit browsers)
+   ===================================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-color);
+}

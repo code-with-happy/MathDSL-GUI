@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical DSL Compiler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Mathematical Expression DSL</h1>
+            <p class="subtitle">A lightweight compiler for mathematical expressions</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="section input-section">
+                <h2>Input</h2>
+                <p class="section-info">Write your mathematical expressions, variable assignments, or function calls</p>
+                <textarea 
+                    id="inputEditor" 
+                    placeholder="Example:&#10;x = 5&#10;y = 10&#10;x + y * 2&#10;sin(x) + cos(y)&#10;sqrt(9)&#10;2 ^ 3&#10;&#10;Comments start with #"
+                    spellcheck="false"
+                ></textarea>
+            </section>
+
+            <!-- Button Section -->
+            <section class="button-section">
+                <button id="runButton" class="run-button">▶ Run Code</button>
+                <button id="clearButton" class="clear-button">🔄 Clear All</button>
+            </section>
+
+            <!-- Tokens Section -->
+            <section class="section tokens-section">
+                <h2>Tokens (Lexical Analysis)</h2>
+                <div id="tokensList" class="tokens-list">
+                    <p class="empty-message">Tokens will appear here after running code</p>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="section output-section">
+                <h2>Output</h2>
+                <div id="outputContainer" class="output-container">
+                    <p class="empty-message">Results will appear here after running code</p>
+                </div>
+            </section>
+
+            <!-- Errors Section -->
+            <section class="section error-section" id="errorSection" style="display: none;">
+                <h2>Errors</h2>
+                <div id="errorContainer" class="error-container"></div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Language Features: Variables, Arithmetic (+, -, *, /, ^), Functions (sin, cos, log, sqrt), Differentiation (diff), Integration (integrate)</p>
+        </footer>
+    </div>
+
+    <!-- Load compiler modules in correct order -->
+    <!-- Error handling module -->
+    <script src="errorHandler.js"></script>
+    
+    <!-- Lexer module (Phase 1: Tokenization) -->
+    <script src="lexer.js"></script>
+    
+    <!-- Parser module (Phase 2: AST Generation) -->
+    <script src="parser.js"></script>
+    
+    <!-- Interpreter module (Phase 3: Evaluation) -->
+    <script src="interpreter.js"></script>
+    
+    <!-- Advanced math modules -->
+    <script src="differentiation.js"></script>
+    <script src="integration.js"></script>
+    
+    <!-- Main orchestrator and UI -->
+    <script src="dsl.js"></script>
+</body>
+</html>
