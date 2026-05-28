@@ -144,6 +144,52 @@ log(x) / log(10)
 
 ---
 
+## Calculus Examples
+
+### Symbolic Differentiation
+
+```
+diff(x^2)
+```
+
+**Result:** `2*x`
+
+```
+diff(sin(x))
+```
+
+**Result:** `cos(x)`
+
+```
+diff(x^2 * sin(x))
+```
+
+**Result:** `(x^2 * cos(x) + sin(x) * (2*x))`
+
+---
+
+### Symbolic Integration
+
+```
+integrate(x^2)
+```
+
+**Result:** `(x^3/3 + C)`
+
+```
+integrate(sin(x))
+```
+
+**Result:** `(-cos(x) + C)`
+
+```
+integrate(1/x)
+```
+
+**Result:** `(log(x) + C)`
+
+---
+
 ## Complex Expressions
 
 ### Quadratic Formula

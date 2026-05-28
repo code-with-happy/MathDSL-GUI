@@ -163,6 +163,8 @@ const ErrorHandler = {
             'cos': 1,
             'log': 1,
             'sqrt': 1,
+            'exp': 1,
+            'tan': 1,
             'diff': 1,      // New: differentiation
             'integrate': 1  // New: integration
         };

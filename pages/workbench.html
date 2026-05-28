@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSL Studio - Workbench</title>
+    <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">DSL Studio</div>
+            <nav class="links">
+                <a class="active" href="./workbench.html">Compiler</a>
+                <a href="./analysis.html">Token + AST</a>
+                <a href="./calculus.html">Calculus</a>
+                <button class="btn" id="logoutBtn">Logout</button>
+            </nav>
+        </header>
+
+        <section class="panel">
+            <h2>Input, Output, and Error Console</h2>
+            <p class="help">Write one statement per line. This page combines input, output, and runtime error handling in one place.</p>
+            <textarea id="codeInput" placeholder="x = 5&#10;y = 3&#10;x^2 + y*2"></textarea>
+            <div class="actions">
+                <button id="runBtn" class="btn primary">Run</button>
+                <button id="clearBtn" class="btn">Clear</button>
+            </div>
+        </section>
+
+        <div class="row">
+            <section class="panel">
+                <h2>Output</h2>
+                <div id="output"><p class="muted">Output appears here.</p></div>
+            </section>
+            <section class="panel">
+                <h2>Errors</h2>
+                <div id="error"><p class="muted">Errors appear here.</p></div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>DSL Studio</div>
+            <div>Compiler • Tokens • AST • Calculus</div>
+        </div>
+    </footer>
+
+    <script src="../errorHandler.js"></script>
+    <script src="../lexer.js"></script>
+    <script src="../parser.js"></script>
+    <script src="../interpreter.js"></script>
+    <script src="../differentiation.js"></script>
+    <script src="../integration.js"></script>
+    <script src="../assets/js/app/common.js"></script>
+    <script src="../assets/js/app/workbench.js"></script>
+</body>
+</html>

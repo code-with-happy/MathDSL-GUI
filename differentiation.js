@@ -237,6 +237,20 @@ class Differentiator {
             return this.createBinaryOp(inner, 'MULTIPLY', darg);
         }
 
+        // Exponential: d/dx(exp(u)) = exp(u) * du/dx
+        if (func === 'exp') {
+            const exp_u = this.createFunctionCall('exp', arg);
+            return this.createBinaryOp(exp_u, 'MULTIPLY', darg);
+        }
+
+        // Tangent: d/dx(tan(u)) = (1 / cos(u)^2) * du/dx
+        if (func === 'tan') {
+            const cos_u = this.createFunctionCall('cos', arg);
+            const cos2 = this.createBinaryOp(cos_u, 'POWER', this.createNumber(2));
+            const sec2 = this.createBinaryOp(this.createNumber(1), 'DIVIDE', cos2);
+            return this.createBinaryOp(sec2, 'MULTIPLY', darg);
+        }
+
         throw new Error(`Cannot differentiate function: ${func}`);
     }
 

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSL Studio - Token and AST Analysis</title>
+    <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">DSL Studio</div>
+            <nav class="links">
+                <a href="./workbench.html">Compiler</a>
+                <a class="active" href="./analysis.html">Token + AST</a>
+                <a href="./calculus.html">Calculus</a>
+                <button class="btn" id="logoutBtn">Logout</button>
+            </nav>
+        </header>
+
+        <section class="panel">
+            <h2>Token Analysis + AST Construction</h2>
+            <p class="help">This page is focused on lexical and syntax phases. It shows token stream, AST summary, and AST tree visualization.</p>
+            <textarea id="analysisInput" placeholder="sin(x) + 3*x^2"></textarea>
+            <div class="actions">
+                <button id="analyzeBtn" class="btn primary">Analyze</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Tokens</h2>
+            <div id="tokens"></div>
+        </section>
+
+        <div class="row">
+            <section class="panel">
+                <h2>AST Summary</h2>
+                <div id="astText"><p class="muted">AST summary appears here.</p></div>
+            </section>
+            <section class="panel">
+                <h2>AST Visualization</h2>
+                <div id="astTree"><p class="muted">AST tree appears here.</p></div>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Errors</h2>
+            <div id="analysisError"><p class="muted">Parser and lexer errors appear here.</p></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>DSL Studio</div>
+            <div>Token stream and AST visualization</div>
+        </div>
+    </footer>
+
+    <script src="../errorHandler.js"></script>
+    <script src="../lexer.js"></script>
+    <script src="../parser.js"></script>
+    <script src="../assets/js/app/common.js"></script>
+    <script src="../assets/js/app/analysis.js"></script>
+</body>
+</html>

@@ -148,7 +148,7 @@ class Interpreter {
 
     /**
      * Evaluate function calls
-     * Supported functions: sin, cos, log, sqrt
+     * Supported functions: sin, cos, tan, log, sqrt, exp
      * 
      * @param {FunctionCallNode} node - Function call node
      * @returns {Object} Result object
@@ -188,6 +188,16 @@ class Interpreter {
                 throw new Error('sqrt() argument must be non-negative');
             }
             return { type: 'number', value: Math.sqrt(argValue) };
+        }
+
+        // Exponential
+        if (func === 'exp') {
+            return { type: 'number', value: Math.exp(argValue) };
+        }
+
+        // Tangent
+        if (func === 'tan') {
+            return { type: 'number', value: Math.tan(argValue) };
         }
 
         // Differentiation

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSL Studio - Differentiation and Integration</title>
+    <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div class="brand">DSL Studio</div>
+            <nav class="links">
+                <a href="./workbench.html">Compiler</a>
+                <a href="./analysis.html">Token + AST</a>
+                <a class="active" href="./calculus.html">Calculus</a>
+                <button class="btn" id="logoutBtn">Logout</button>
+            </nav>
+        </header>
+
+        <section class="panel">
+            <h2>Differentiation and Integration</h2>
+            <p class="help">Enter a single expression. Pick variable for calculus operation. This section uses symbolic AST-based calculus modules.</p>
+            <div class="row">
+                <div>
+                    <label>Expression</label>
+                    <textarea id="exprInput" placeholder="x^3 + sin(x)"></textarea>
+                </div>
+                <div>
+                    <label>Variable</label>
+                    <input id="varInput" value="x" />
+                </div>
+            </div>
+            <div class="actions">
+                <button id="differentiateBtn" class="btn primary">Differentiate</button>
+                <button id="integrateBtn" class="btn">Integrate</button>
+            </div>
+        </section>
+
+        <div class="row">
+            <section class="panel">
+                <h2>Derivative</h2>
+                <div id="diffOut"><p class="muted">Derivative appears here.</p></div>
+            </section>
+            <section class="panel">
+                <h2>Integral</h2>
+                <div id="intOut"><p class="muted">Integral appears here.</p></div>
+            </section>
+        </div>
+
+        <section class="panel">
+            <h2>Errors</h2>
+            <div id="calcErr"><p class="muted">Calculus errors appear here.</p></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>DSL Studio</div>
+            <div>Symbolic differentiation and integration</div>
+        </div>
+    </footer>
+
+    <script src="../lexer.js"></script>
+    <script src="../parser.js"></script>
+    <script src="../differentiation.js"></script>
+    <script src="../integration.js"></script>
+    <script src="../assets/js/app/common.js"></script>
+    <script src="../assets/js/app/calculus.js"></script>
+</body>
+</html>
